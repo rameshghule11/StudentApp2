@@ -3,12 +3,14 @@ package com.controller;
 import java.io.IOException;
 import java.io.PrintWriter;
 
+import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.dao.StudentDAO;
 import com.dao.StudentDAOImpl;
 import com.model.Student;
 
@@ -17,10 +19,14 @@ import com.model.Student;
 public class StudentAddServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
-    
+    private StudentDAO dao;
     public StudentAddServlet() {
         super();
         // TODO Auto-generated constructor stub
+    }
+    
+    public void init() throws ServletException{
+    	 dao=new StudentDAOImpl();
     }
 
 	
@@ -34,12 +40,16 @@ public class StudentAddServlet extends HttpServlet {
 		double marks=Double.parseDouble(request.getParameter("marks"));
 		
 		Student student=new Student(id,name,marks);
-		StudentDAOImpl dao=new StudentDAOImpl();
+		
 		
 		int count = dao.saveStudent(student);
 		
-		if(count>0)
+		if(count>0) {
 		out.print("<h1> SUCCESS </h1> " );
+		
+		RequestDispatcher rd=request.getRequestDispatcher("/StudentReadServlet");
+		rd.include(request, response);
+		}
 		
 		else
 			out.print("<h1> FAIL</h1>");

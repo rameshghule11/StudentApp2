@@ -3,6 +3,7 @@ package com.controller;
 import java.io.IOException;
 import java.io.PrintWriter;
 
+import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -38,8 +39,11 @@ public class StudentUpdateServlet extends HttpServlet {
 		
 		int count = dao.updateStudent(student);
 		
-		if(count>0)
+		if(count>0) {
 		out.print("<h1> SUCCESS </h1> " );
+		RequestDispatcher rd=request.getRequestDispatcher("/StudentReadServlet");
+		rd.include(request, response);
+		}
 		
 		else
 			out.print("<h1> FAIL</h1>");
